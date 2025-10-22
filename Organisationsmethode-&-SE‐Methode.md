@@ -1,8 +1,9 @@
 - Scrum-ähnlich
 - 3 wöchentlich Sprints
-- Weeklies am Dienstag
-- Sprint Planning nach jedem Praktikumstermin
-- Organisiert in GitHub Issues + Kanban Board
+- Weeklies am Dienstag (Zwischenstand, Probleme, etc.)
+- Discord, Issues, ARC42
+- Sprint Planning +Retro nach jedem Praktikumstermin
+- Organisiert in GitHub Issues + Kanban Board (Issues Templates)
 - Entwicklung auf separaten Branches + Pull Request
 - Ausführlicher dokumentiert in CONTRIBUTING.md
 
