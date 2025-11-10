@@ -38,6 +38,8 @@ Grundsätzlich asynchrone API, d.h. der Rückgabewert entfällt meistens.
 
 Nicht aufgeführte Begriffe sind nicht relevant oder es gibt keine entsprechenden Parameter / Rückgabewerte etc.
 
+Alle Funktioenn außer getpeers, updatepeers, version, verack und ack, setzen eine aktive Verbindung voraus. Besteht keine Verbindung wird die Nachricht ignoriert.
+
 **Beschreibung**
 **Parameter**
 **Rückgabewert**
@@ -58,7 +60,61 @@ Nicht aufgeführte Begriffe sind nicht relevant oder es gibt keine entsprechende
 
 ### updatepeers
 
-**Beschreibung** IPs die von getpeers aktualisieren.
+**Beschreibung** IPs von getpeers aktualisieren.
+
+**Parameter** Liste von IP Adressen + Port ([4]byte + uint16)
+
+**Rückgabewert** Bestätigung oder Fehlernachricht
+
+**Ausführungslogik**
+
+1. Liste der IPs wird aktualisiert.
+
+**Fehlerbehandlung**
+- Nicht gültige IP: Fehlermeldung.
+
+### version
+
+**Beschreibung** Verbindungsaufbau.
+
+**Parameter**
+- eigene Version (string)
+
+**Bedingungen**
+- es besteht noch keine Verbindung zu dem Peer
+
+**Ausführungslogik**
+1. Prüfen ob Version kompatibel ist
+2. Speichern des Peers als aktive Verbindung
+3. Senden verack Nachricht
+
+**Fehlerbehandlung**
+- Nicht kompatibel: Abbruch, keine Antwort senden.
+
+### verack
+
+**Beschreibung** Bestätigt eine version Nachricht.
+
+**Parameter**
+- eigene Version (string)
+
+**Bedingungen**
+- vorherige version Nachricht
+
+**Ausführungslogik**
+1. Prüfen ob Version kompatibel ist
+2. Speichern des Peers als aktive Verbindung
+3. Senden ack Nachricht
+
+**Fehlerbehandlung**
+- Nicht kompatibel: Abbruch, keine Antwort senden.
+
+### ack
+
+**Beschreibung** Bestätigt eine verack Nachricht. Schließt Verbindungsaufbau ab.
+
+**Bedingungen**
+- vorherige verack Nachricht
 
 ### getaddr
 
