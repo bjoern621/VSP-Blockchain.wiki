@@ -56,6 +56,10 @@ Nicht aufgeführte Begriffe sind nicht relevant oder es gibt keine entsprechende
 1. Lese die aktuelle Liste der bekannten Peers.
 2. Gebe die Liste zurück.
 
+### updatepeers
+
+**Beschreibung** IPs die von getpeers aktualisieren.
+
 ### getaddr
 
 **Beschreibung** Wird von einem Peer gesendet, um Adressen anderer Peers zu erhalten.
