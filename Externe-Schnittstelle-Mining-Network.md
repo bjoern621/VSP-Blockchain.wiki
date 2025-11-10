@@ -1,1 +1,160 @@
-todo
+# Schnittstellendefinition
+
+## Begriffe
+
+### Name der Funktion
+
+Dies gibt an, wie die Funktion genannt wird und welche Funktion sie ausführt.
+
+### Beschreibung
+
+Textuelle Beschreibung, Zusammenfassung.
+
+### Parameter der Funktion
+
+Dies beschreibt, welche Eingabe die Funktion erwartet und welche Bedeutung die einzelnen Parameter haben.
+
+### Rückgabewert der Funktion
+
+Dies beschreibt, welche Ausgabe die Funktion liefert und welche Bedeutung der Rückgabewert hat.
+
+### Bedingungen und Einschränkungen
+
+Dies beschreibt, welche Bedingungen erfüllt sein müssen, damit die Funktion korrekt ausgeführt wird, und welche Einschränkungen es bei der Verwendung der Funktion gibt.
+
+### Ausführungslogik
+
+Dies beschreibt, wie die Funktion ausgeführt wird, welche Schritte dabei durchlaufen werden und welche Algorithmen verwendet werden. (angemessene Tiefe/Genauigkeit!)
+
+### Fehlerbehandlung
+
+Dies beschreibt, wie die Funktion mit Fehlern und Ausnahmen umgeht und welche Ausnahmen auftreten können.
+
+## API
+
+### Allgemeines
+
+Grundsätzlich asynchrone API, d.h. der Rückgabewert entfällt meistens.
+
+Nicht aufgeführte Begriffe sind nicht relevant oder es gibt keine entsprechenden Parameter / Rückgabewerte etc.
+
+**Beschreibung**
+**Parameter**
+**Rückgabewert**
+**Bedingungen**
+**Ausführungslogik**
+**Fehlerbehandlung**
+
+### getpeers
+
+**Beschreibung** Initiale Anfrage, um IPs von Peers im Netzwerk zu bekommen.
+
+**Rückgabewert** Liste von IP Adressen + Port ([4]byte + uint16)
+
+**Ausführungslogik**
+
+1. Lese die aktuelle Liste der bekannten Peers.
+2. Gebe die Liste zurück.
+
+### getaddr
+
+**Beschreibung** Wird von einem Peer gesendet, um Adressen anderer Peers zu erhalten.
+
+**Ausführungslogik**
+
+1. Lese die aktuelle Liste der bekannten Peers.
+2. Schicke die Liste in einer addr Nachricht an den Sender.
+
+### addr
+
+**Beschreibung** Teilt Adressen von bekannten Peers mit.
+
+**Parameter** IP Adressen + Port + Letzte Aktivität Timestamp ([4]byte + uint16 + int32)
+
+**Ausführungslogik**
+
+1. Adressen als bekannter Peer speichern.
+2. Ist Antwort auf getaddr?
+
+    2.1 Nein: Nicht bekannte Adressen an kleine Auswahl Nachbarn mit gewisser Wahrscheinlichkeit weitersenden. (Im Durchschnitt wird jede Adresse an zwei Peers weitergeleitet)
+
+**Fehlerbehandlung**
+
+-   Adresse bereits vorhanden: Überspringen der Adresse.
+
+### heartbeat
+
+**Beschreibung** Periodische Keepalive Nachricht bei längerer Inaktivität.
+
+**Ausführungslogik**
+
+1. Aktualisiere Timestamp in bekannte Peers Liste.
+
+**Fehlerbehandlung**
+
+-   Peer nicht bekannt: Ignorieren.
+
+### getblocks
+
+**Beschreibung** Austausch BestHeight Block Hash.
+
+**Ausführungslogik**
+
+1. Prüfe, ob Hash X bereits bekannt.
+
+    1.1 Ja: Sende inv Nachricht an Sender mit Block Hashes X+1 bis lokale BestHeight.
+
+### inv
+
+**Beschreibung** Inventar Nachricht mit verfügbaren Block Hashes.
+
+**Parameter** Liste Block-Hashes ([32]byte)
+
+**Bedingungen**
+
+-   Maximal 100 Block-Hashes
+-   Nur als Antwort auf getblock
+
+**Ausführungslogik**
+
+1. Prüfe welche Blöcke angefordert werden müssen.
+2. getdata Nachricht an Sender für fehlende Blöcke.
+
+### getdata
+
+**Beschreibung** Blöcke anfragen.
+
+**Parameter** Liste Block-Hashes ([32]byte)
+
+**Bedingungen**
+
+-   Maximal 100 Block-Hashes
+
+**Ausführungslogik**
+
+Für jeden Block-Hash:
+
+1. Blockdaten für Block-Hash abrufen
+2. block Nachricht mit Block-Hash und Blockdaten an Sender senden.
+
+**Fehlerbehandlung**
+
+-   Block-Hash nicht bekannt: Überspringen.
+
+### block
+
+**Parameter** Block-Hash ([32]byte) und Blockdaten (variabel)
+
+**Bedingungen**
+
+-   Nur als Antwort auf getdata
+
+**Ausführungslogik**
+
+1. Block verifizieren
+2. Block in der Blocktabelle ablegen
+
+**Fehlerbehandlung**
+
+-   Block bereits vorhanden: Ignorieren.
+-   Block nicht korrekt: Ignorieren.
