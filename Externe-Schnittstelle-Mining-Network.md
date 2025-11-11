@@ -218,3 +218,56 @@ Für jeden Block-Hash:
 
 -   Block bereits vorhanden: Ignorieren.
 -   Block nicht korrekt: Ignorieren.
+
+### getUTXOs
+
+**Beschreibung** Fragt alle einem Wallet zu stehende Zahlungsmittel (UTXOs) ab
+
+**Parameter** SHA-256 Public key Hash
+
+**Ausführungslogik**
+
+Filtert Liste alle verfügbaren UTXOs nach dem übergebenem Public Key Hash
+
+**Fehlerbehandlung**
+- unbekannter Public Key Hash: leere Ausgabe
+
+### sentUTXOs
+
+**Beschreibung** Teilt einem Miner alle einem Wallet zu stehende Zahlungsmittel (UTXOs) mit
+
+**Bedingungen** 
+- Antwort auf getUTXOs
+
+**Ausführungslogik**
+
+sendet die in getUTXOs angefragten UTXOs an den Miner der diese erfragt
+
+
+### validateTransaction
+
+**Beschreibung** Gibt eine eindeutige Aussage ob eine Transaktion valide oder ungültig ist
+
+**Parameter** JSON, der Transaktion (TBD im Detail, enthält mindestens Signatur, Public key, alle UTXOs mit dem zugehörigen Locking-Skript)
+
+**Ausführungslogik**
+
+Nutzt die in dem JSON der Transaction enthaltene digitale Signatur und Public Key des Senders, die zusammen das Unlocking-Skript bilden, um die Locking-Skripte aller UTXOs freizugeben und somit zu prüfen ob die Transaktion gültig ist.
+
+**Fehlerbehandlung**
+- ungültiges JSON, ergibt immer false
+
+### addTransaction
+**Beschreibung** Fügt die übergebene Transaction dem Transaktionspool des Miners hinzu
+**Parameters** JSON, der Transaktion
+**Bedingungen**
+- Transaktion muss gülitg sein, validateTransaction liefert true
+- Transaktion noch nicht im eigen Pool vorhanden
+**Ausführungslogik**
+1. Prüft mit validateTransaction auf Gülitigkeit
+2. Prüft ob im eigen Pool enthalten
+3. Fügt dem Transaktionspool hinzu
+4. Sendet an alle bekannten Miner mit addTransaction weiter
+**Fehlerbehandlung**
+- ungültig -> ignorieren
+- im Pool enthalten -> ignorieren
