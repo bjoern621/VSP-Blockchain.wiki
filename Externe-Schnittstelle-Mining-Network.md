@@ -243,22 +243,6 @@ Filtert Liste alle verfügbaren UTXOs nach dem übergebenem Public Key Hash
 
 sendet die in getUTXOs angefragten UTXOs an den Miner der diese erfragt
 
-
-### validateTransaction
-
-**Beschreibung** Gibt eine eindeutige Aussage ob eine Transaktion valide oder ungültig ist
-
-**Parameter** JSON, der Transaktion (TBD im Detail, enthält mindestens Signatur, Public key, alle UTXOs mit dem zugehörigen Locking-Skript)
-
-**Rückgabewert** gültig oder ungültig
-
-**Ausführungslogik**
-
-Nutzt die in dem JSON der Transaction enthaltene digitale Signatur und Public Key des Senders, die zusammen das Unlocking-Skript bilden, um die Locking-Skripte aller UTXOs freizugeben und somit zu prüfen ob die Transaktion gültig ist.
-
-**Fehlerbehandlung**
-- ungültiges JSON, ergibt immer false
-
 ### addTransaction
 **Beschreibung** Fügt die übergebene Transaction dem Transaktionspool des Miners hinzu
 **Parameters** JSON, der Transaktion
