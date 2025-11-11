@@ -250,6 +250,8 @@ sendet die in getUTXOs angefragten UTXOs an den Miner der diese erfragt
 
 **Parameter** JSON, der Transaktion (TBD im Detail, enthält mindestens Signatur, Public key, alle UTXOs mit dem zugehörigen Locking-Skript)
 
+**Rückgabewert** gültig oder ungültig
+
 **Ausführungslogik**
 
 Nutzt die in dem JSON der Transaction enthaltene digitale Signatur und Public Key des Senders, die zusammen das Unlocking-Skript bilden, um die Locking-Skripte aller UTXOs freizugeben und somit zu prüfen ob die Transaktion gültig ist.
