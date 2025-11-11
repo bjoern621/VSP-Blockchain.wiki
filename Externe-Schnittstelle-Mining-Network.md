@@ -245,15 +245,38 @@ sendet die in getUTXOs angefragten UTXOs an den Miner der diese erfragt
 
 ### addTransaction
 **Beschreibung** Fügt die übergebene Transaction dem Transaktionspool des Miners hinzu
+
 **Parameters** JSON, der Transaktion
+
 **Bedingungen**
 - Transaktion muss gülitg sein, validateTransaction liefert true
 - Transaktion noch nicht im eigen Pool vorhanden
+
 **Ausführungslogik**
 1. Prüft mit validateTransaction auf Gülitigkeit
 2. Prüft ob im eigen Pool enthalten
 3. Fügt dem Transaktionspool hinzu
 4. Sendet an alle bekannten Miner mit addTransaction weiter
+
 **Fehlerbehandlung**
 - ungültig -> ignorieren
 - im Pool enthalten -> ignorieren
+
+### addNewBlock
+**Beschreibung** Informiert über einen neuen Block und wird aufgerufen, wenn ein Miner einen neuen Block gemined hat
+
+**Parameter** Der neue Block
+
+**Rückgabewert** void
+
+**Bedingungen**
+- Block muss valide sein
+
+**Ausführungslogik**
+1. Prüft, ob Block Valide
+2. Mining des aktuellen Block stoppen und neuen Block beginnen
+3. Wird an die entsprechende Kette angehangen, oder in den Waisen-Block-Pool verschoben
+4. Neuer Block wird bei Gültigkeit an das Netz weiterpropagiert
+
+**Fehlerbehanlung**
+Ist der Block ungültig, wird dieser ignoriert und nicht weitergeleitet
