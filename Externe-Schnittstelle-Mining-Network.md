@@ -1,5 +1,9 @@
 # Schnittstellendefinition
 
+## Referenzen
+
+[Bitcoin protocol documentation](https://en.bitcoin.it/wiki/Protocol_documentation#Message_types)
+
 ## Begriffe
 
 ### Name der Funktion
