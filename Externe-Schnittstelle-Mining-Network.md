@@ -284,3 +284,11 @@ sendet die in getUTXOs angefragten UTXOs an den Miner der diese erfragt
 
 **Fehlerbehanlung**
 Ist der Block ungültig, wird dieser ignoriert und nicht weitergeleitet
+
+### reject
+**Beschreibung** Informiert über eine fehlerhafte empfangene Nachricht.
+
+**Parameter** Ein Byte aus: 0x1 REJECT_MALFORMED, 0x2 REJECT_INVALID (z. B. Inv Nachricht ohne Aufforderung).
+
+**Ausführungslogik**
+1. Verschieden, z. B. Logging & Ignorieren
