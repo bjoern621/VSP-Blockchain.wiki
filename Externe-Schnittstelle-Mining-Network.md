@@ -1,6 +1,6 @@
 # Hinweise
 
-Dokument ist ggf. veraltet, siehe [Protofiles](https://github.com/bjoern621/VSP-Blockchain/p2p-blockchain/proto/) für die aktuelle Version.
+Dokument ist ggf. veraltet, siehe [Protofiles](https://github.com/bjoern621/VSP-Blockchain/tree/main/p2p-blockchain/proto/) für die aktuelle Version.
 
 # Schnittstellendefinition
 
