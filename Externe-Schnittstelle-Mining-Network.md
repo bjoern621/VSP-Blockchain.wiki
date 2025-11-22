@@ -1,3 +1,7 @@
+# Hinweise
+
+Dokument ist ggf. veraltet, siehe [Protofiles](/p2p-blockchain/proto/) für die aktuelle Version.
+
 # Schnittstellendefinition
 
 ## Referenzen
