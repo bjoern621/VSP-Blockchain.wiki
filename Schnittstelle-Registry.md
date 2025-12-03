@@ -1,6 +1,8 @@
 
 ## API
 
+Die folgenden zwei Funktionen sind eingentlich trivial. Die Doku soll nur zur Vollständigkeit dienen.
+
 ### getpeers
 
 **Beschreibung** Initiale Anfrage, um IPs von Peers im Netzwerk zu bekommen.
