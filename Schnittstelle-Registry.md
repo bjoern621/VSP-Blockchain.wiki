@@ -7,7 +7,7 @@ Die folgenden zwei Funktionen sind eingentlich trivial. Die Doku soll nur zur Vo
 
 **Beschreibung** Initiale Anfrage, um IPs von Peers im Netzwerk zu bekommen.
 
-**Rückgabewert** Liste von IP Adressen + Port ([4]byte + uint16)
+**Rückgabewert** Liste von IP Adressen ([4]byte)
 
 **Ausführungslogik**
 
@@ -18,7 +18,7 @@ Die folgenden zwei Funktionen sind eingentlich trivial. Die Doku soll nur zur Vo
 
 **Beschreibung** IPs von getpeers aktualisieren.
 
-**Parameter** Liste von IP Adressen + Port ([4]byte + uint16)
+**Parameter** Liste von IP Adressen ([4]byte)
 
 **Rückgabewert** Bestätigung oder Fehlernachricht
 
@@ -27,4 +27,4 @@ Die folgenden zwei Funktionen sind eingentlich trivial. Die Doku soll nur zur Vo
 1. Liste der IPs wird aktualisiert.
 
 **Fehlerbehandlung**
-- Nicht gültige IP: Fehlermeldung.
+- Nicht gültige IP: Ignorieren.
