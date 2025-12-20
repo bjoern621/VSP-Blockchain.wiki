@@ -1,7 +1,7 @@
 # keys_api
 Mit dieser kann man neue Keys generieren oder mit einem private Key die dazugehörigen anderen Keys erlangen.
 
-Für das korrekte setzen der Dependencies wird folgender Code in der Main benötigt:
+Für das korrekte setzen der Dependencies wird folgender Code in der main.go benötigt:
 
 ```
 keyEncodingsImpl := keys.NewKeyEncodingsImpl()
